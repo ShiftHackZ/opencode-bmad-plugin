@@ -1,6 +1,6 @@
 {
   "name": "@morozinc/opencode-bmad-plugin",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Global BMAD Method skills and configurable artifact storage for OpenCode V2.",
   "license": "MIT",
   "repository": "git+https://github.com/ShiftHackZ/opencode-bmad-plugin.git",
