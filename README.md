@@ -4,7 +4,15 @@ Use BMAD Method in any OpenCode project without installing `_bmad` in each
 repository. The plugin ships twelve skills with their reference files. Code
 changes go in the repository you have open.
 
-## Install
+## Quick install
+
+In [OpenCode V2](https://opencode.ai/docs/), install the plugin from [npm](https://www.npmjs.com/package/@morozinc/opencode-bmad-plugin):
+
+```sh
+opencode plugin add @morozinc/opencode-bmad-plugin
+```
+
+## Build from source
 
 Requires OpenCode 2.4.3 and Node 22.20+.
 
@@ -49,11 +57,10 @@ goes offline, writes stop until it comes back or you switch storage.
 
 ## Source and license
 
-The skills come from `bmad-method/ellmsha-skills` in the eLLMsha v3 workspace,
-based on BMAD Method by BMad Code, LLC. The original methodology is in the
-reference files. This plugin adapts the artifact storage instructions for
-OpenCode. See [NOTICE.md](NOTICE.md) and [LICENSE](LICENSE). BMad trademarks
-remain with BMad Code, LLC.
+The skills are adapted from BMAD Method by BMad Code, LLC. The original
+methodology is in the reference files. This plugin adapts the artifact storage
+instructions for OpenCode. See [NOTICE.md](NOTICE.md) and [LICENSE](LICENSE).
+BMad trademarks remain with BMad Code, LLC.
 
 Developed by [Moroz Inc.](https://moroz.cc).
 

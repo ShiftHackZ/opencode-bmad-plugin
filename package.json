@@ -1,8 +1,18 @@
 {
-  "name": "opencode-bmad-plugin",
+  "name": "@morozinc/opencode-bmad-plugin",
   "version": "0.1.0",
   "description": "Global BMAD Method skills and configurable artifact storage for OpenCode V2.",
   "license": "MIT",
+  "repository": "git+https://github.com/ShiftHackZ/opencode-bmad-plugin.git",
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "bmad"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
@@ -10,6 +20,7 @@
     "./rpc": "./src/rpc.ts"
   },
   "files": [
+    "docs/screenshots",
     "src",
     "dist",
     "skills",
