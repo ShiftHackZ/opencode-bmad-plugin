@@ -6,15 +6,19 @@ changes go in the repository you have open.
 
 ## Quick install
 
-In [OpenCode V2](https://opencode.ai/docs/), install the plugin from [npm](https://www.npmjs.com/package/@morozinc/opencode-bmad-plugin):
+For [OpenCode Desktop 2.6.4](https://opencode.ai/docs/), install the Rune version from [npm](https://www.npmjs.com/package/@morozinc/opencode-bmad-plugin):
 
 ```sh
-opencode plugin add @morozinc/opencode-bmad-plugin
+opencode plugin add @morozinc/opencode-bmad-plugin@0.2.0
 ```
+
+Enable **BMAD Method** when Desktop prompts. It requests `server-rpc` to
+read and change storage through the BMAD server plugin.
 
 ## Build from source
 
-Requires OpenCode 2.4.3 and Node 22.20+.
+Requires OpenCode 2.6.4 and Node 22.20+. Desktop loads the Rune source in
+`gui/` directly. The build checks it against the desktop API.
 
 ```sh
 npm ci

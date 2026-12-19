@@ -1,5 +1,5 @@
 import { spawn, execFileSync } from "node:child_process";
-import { mkdir, mkdtemp, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { randomBytes } from "node:crypto";
 import { createServer } from "node:net";
 import { once } from "node:events";
@@ -43,7 +43,7 @@ const env = {
 };
 const logs = [];
 const child = spawn(
-  "opencode",
+  process.env.OPENCODE_BIN || "opencode",
   ["serve", "--hostname", "127.0.0.1", "--port", String(port)],
   {
     cwd: workspace,
@@ -138,7 +138,13 @@ try {
     );
   }
   const gui = await client.plugin.gui({ id: "opencode-bmad-plugin", location });
-  assert(gui.data.code.includes("BMAD Method"));
+  assert.equal(gui.data.directory, path.resolve("gui"));
+  assert.equal(gui.data.manifest, path.resolve("gui/plugin.toml"));
+  assert.match(
+    await readFile(gui.data.manifest, "utf8"),
+    /^entry = "init\.ts"$/m,
+  );
+  assert.match(await readFile("gui/init.ts", "utf8"), /plugin\.defineWindow/);
   console.log(
     "REAL_OPENCODE_BMAD_PASS",
     JSON.stringify({
